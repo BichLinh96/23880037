@@ -234,13 +234,8 @@
     <!-- About us -->
     <section class="w-full bg-pink-300 text-neutral-800 py-16 px-8">
         <div class="flex flex-col md:grid md:grid-cols-[7fr_3fr] gap-8 max-w-7xl mx-auto">
-            <div>
-                <h1 class="text-7xl text-white font-heading">About us</h1>
-                <img src="images/icon-about.png" alt="" class="float-start m-8">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat, nemo.</p>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt quam doloribus quidem quasi, quaerat
-                    numquam repellat velit consectetur? Tempore, nihil. <a href="about.html" class="read-more">Read
-                        more...</a></p>
+            <div id="aboutus">
+                <img src="images/system/preloader.gif" alt="">
             </div>
             <div class="border-3 border-dashed rounded-xl border-neutral-800 p-4">
                 <h1 class="text-3xl text-white font-heading text-center mb-4">Newsletter<br>Sign up </h1>
@@ -388,7 +383,7 @@
                             <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
                             <input type="email" name="email" id="email"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
-                                 disabled>
+                                disabled>
                         </div>
                         <div class="col-span-2">
                             <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
@@ -458,12 +453,22 @@
     <script src="js/23880037.js"></script>
     <script src="js/api/database.js"></script>
     <script src="js/toast.js"></script>
+
+    <!-- template -->
+    <script id="aboutus-template" type="text/x-handlebars-template">
+        {{#each data}}
+            <h1 class="text-7xl text-white font-heading">About us</h1>
+            <img src="images/icon-about.png" alt="" class="float-start m-8">
+            <p>{{{summary}}}<a href="about.html" class="read-more">Read more...</a></p>
+        {{/each}}
+    </script>
     <script>
         (async function () {
             let products = await fetchDataByTypes();
             renderView("product-template", "products", products);
 
             let news = await fetchDataByTypes();
+            let about = await fetchDataByTypes(["aboutus"]);
             let newsWithDate = news.map((n) => {
                 const date = new Date(n.created_at);
                 return {
@@ -473,6 +478,8 @@
                 }
             })
             renderView("news-template", "news", newsWithDate)
+            renderView("aboutus-template", "aboutus", about)
+
         })();
         async function signup(e) {
             e.preventDefault();
