@@ -296,3 +296,13 @@ async function updateUserProfile(id, name) {
     if (error) throw error;
 
 }
+
+async function sendComments(message, blogId) {
+    const userId = document.querySelector("#crud-modal #id").value;
+    const authorId = userId || null;
+    const { error } = await client
+        .from("comments")
+        .insert({ message, blogId, authorId });
+
+    if (error) throw error;
+}
